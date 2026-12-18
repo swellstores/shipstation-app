@@ -54,7 +54,7 @@
       "id": "resync_requested",
       "label": "Re-sync on save",
       "type": "toggle",
-      "description": "Turn on and save to push this order to ShipStation again. Switches itself off once the push finishes."
+      "description": "Sends the order to ShipStation again when you save, then turns itself off"
     }
   ],
   "views": [

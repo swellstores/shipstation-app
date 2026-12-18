@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.swell.store/setting.json",
   "label": "ShipStation",
-  "description": "Two-way order and shipment sync with ShipStation. Disable the native ShipStation integration before enabling this app, otherwise every order is pushed twice.",
+  "description": "Turn off Swell's built-in ShipStation integration before you turn on this app, or every order is sent twice.",
   "actions": [
     {
       "id": "test_connection",
@@ -17,7 +17,7 @@
       "label": "Enable ShipStation sync",
       "type": "toggle",
       "default": false,
-      "description": "Master switch. While off, no orders are sent, shipment notifications from ShipStation are acknowledged and ignored, and the daily check removes the ShipStation webhooks."
+      "description": "While off, no orders are sent, shipment notifications are ignored and the daily check removes the ShipStation webhooks."
     },
     {
       "type": "field_group",
@@ -35,13 +35,13 @@
           "label": "API secret",
           "type": "secret",
           "required": true,
-          "description": "Issued alongside the API key. Regenerating the key in ShipStation invalidates both."
+          "description": "Regenerating the key in ShipStation invalidates both."
         },
         {
           "id": "store_id",
           "label": "ShipStation store ID",
           "type": "text",
-          "description": "Optional. Assigns pushed orders to a specific ShipStation store and scopes webhooks to it. Leave empty to use the default store."
+          "description": "Orders and webhooks go to this ShipStation store. Leave empty for the default store."
         }
       ]
     },
@@ -54,7 +54,6 @@
           "label": "Push orders to ShipStation",
           "type": "select",
           "default": "paid",
-          "description": "When an order should first appear in ShipStation.",
           "options": [
             { "value": "paid", "label": "When the order is paid" },
             { "value": "submitted", "label": "When the order is submitted" },
@@ -65,28 +64,27 @@
           "id": "order_prefix",
           "label": "Order number prefix",
           "type": "text",
-          "description": "Optional. Prepended to the Swell order number in ShipStation, for example \"SW-\". Useful when several channels feed one ShipStation account."
+          "description": "Added before the order number in ShipStation, for example \"SW-\"."
         },
         {
           "id": "sync_existing",
           "label": "Send existing orders",
           "type": "toggle",
           "default": true,
-          "description": "After setup, send orders that are already paid and waiting to ship, five a minute until none are left. Starts when Test connection succeeds, and a daily check sends any found later, such as orders paid while sync was off. Matches the native integration's first sync. Has no effect when orders are only pushed on request."
+          "description": "Sends paid orders waiting to ship, five a minute, starting when Test connection succeeds. A daily check sends any found later, such as orders paid while sync was off. No effect when orders are only re-synced manually."
         },
         {
           "id": "sync_updates",
           "label": "Sync order edits",
           "type": "toggle",
           "default": true,
-          "description": "Re-push an order when its shipping or billing address or line items change. Payment and hold changes are sent either way. ShipStation rejects edits to orders it has already shipped or cancelled."
+          "description": "Sends address and item changes. Payment and hold changes are sent either way. ShipStation rejects edits to orders it has already shipped or cancelled."
         },
         {
           "id": "sync_cancels",
           "label": "Sync cancellations",
           "type": "toggle",
-          "default": true,
-          "description": "Mark the order cancelled in ShipStation when it is canceled in Swell."
+          "default": true
         }
       ]
     },
@@ -99,27 +97,27 @@
           "label": "Webhook secret",
           "type": "secret",
           "required": true,
-          "description": "Any random string of 16 characters or more. It is added to the callback URL and required for test payloads. Swell does not currently pass it through on ShipStation's notifications, so the app instead verifies every shipment by fetching it from ShipStation with your API credentials. Run the setup function again after changing it."
+          "description": "Any random string of 16 characters or more. Run the setup function again after changing it."
         },
         {
           "id": "callback_url",
           "label": "Callback URL override",
           "type": "text",
-          "description": "Optional. The public URL ShipStation should post shipment notifications to. Leave empty to derive it automatically; set it only if the setup function reports the wrong URL."
+          "description": "Set only if the setup function reports the wrong URL"
         },
         {
           "id": "create_shipments",
           "label": "Create shipments from ShipStation",
           "type": "toggle",
           "default": true,
-          "description": "Turn ShipStation shipment notifications into Swell shipment records with tracking. Partial shipments are supported: the order stays unfulfilled until every item has shipped."
+          "description": "With partial shipments, the order stays unfulfilled until every item has shipped."
         },
         {
           "id": "allow_test_payload",
           "label": "Accept test webhook payloads",
           "type": "toggle",
           "default": false,
-          "description": "Development aid. Lets the webhook function read shipments straight from the request body instead of fetching them from ShipStation. Keep this off in production."
+          "description": "For development: reads shipments from the request body instead of fetching them from ShipStation. Keep it off in live."
         }
       ]
     }
