@@ -58,10 +58,10 @@
 			"description": "Send orders when they're paid or submitted, add an order number prefix, and pick what else to sync."
 		},
 		{
-			"id": "compare",
-			"image_src": "assets/screenshots/04-compare.png",
-			"title": "More than the built-in integration",
-			"description": "Everything Swell's built-in ShipStation integration does, plus edits, cancellations, order number prefixes and sync status."
+			"id": "status",
+			"image_src": "assets/screenshots/04-sync-status.png",
+			"title": "Sync status on every order",
+			"description": "See an order's ShipStation number, sync status and shipments received. Orders that failed to send are in the ShipStation errors tab."
 		}
 	]
 }
