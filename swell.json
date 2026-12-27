@@ -41,27 +41,27 @@
 	"images": [
 		{
 			"id": "cover",
-			"image_src": "assets/screenshots/01-cover.png",
 			"title": "ShipStation for Swell",
-			"description": "Orders go to ShipStation when they're paid. Labels you buy there come back to Swell as shipments with tracking."
+			"description": "Orders go to ShipStation when they're paid. Labels you buy there come back to Swell as shipments with tracking.",
+			"image_src": "assets/screenshots/1-cover.png"
 		},
 		{
-			"id": "flow",
-			"image_src": "assets/screenshots/02-how-it-works.png",
+			"id": "how-it-works",
 			"title": "From paid order to tracking",
-			"description": "Paid orders reach ShipStation on their own, and each label bought there becomes a Swell shipment, partial ones included."
+			"description": "Paid orders reach ShipStation on their own, and each label bought there becomes a Swell shipment, partial ones included.",
+			"image_src": "assets/screenshots/2-how-it-works.png"
 		},
 		{
 			"id": "settings",
-			"image_src": "assets/screenshots/03-settings.png",
-			"title": "Choose when orders are sent",
-			"description": "Send orders when they're paid or submitted, add an order number prefix, and pick what else to sync."
+			"title": "Choose when and how orders are sent",
+			"description": "Send orders when they're paid or submitted, add an order number prefix, and pick what else to sync.",
+			"image_src": "assets/screenshots/3-settings.png"
 		},
 		{
-			"id": "status",
-			"image_src": "assets/screenshots/04-sync-status.png",
-			"title": "Sync status on every order",
-			"description": "See an order's ShipStation number, sync status and shipments received. Orders that failed to send are in the ShipStation errors tab."
+			"id": "sync-status",
+			"title": "Tracking and sync status",
+			"description": "Each order shows its ShipStation number and sync status, and a shipment with tracking for every label you buy.",
+			"image_src": "assets/screenshots/4-sync-status.png"
 		}
 	]
 }
